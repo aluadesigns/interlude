@@ -1,0 +1,12 @@
+.DS_Store
+node_modules/
+*.log
+.env
+.env.local
+
+# Local Anthropic key — never commit
+secrets.json
+*.key
+
+# Per-machine Claude Code config
+.claude/

@@ -1,0 +1,159 @@
+/* popup.css — Unit 1 baseline. Real theming + polish in Unit 6. */
+
+:root {
+  --bg: linear-gradient(135deg, #cabfe0 0%, #a89cc9 100%);
+  --fg: #2a2540;
+  --muted: rgba(42, 37, 64, 0.6);
+  --accent: #7d6f9e;
+  --font: Georgia, "Hoefler Text", serif;
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  width: 360px;
+  min-height: 420px;
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--font);
+  font-size: 14px;
+  line-height: 1.4;
+}
+
+.welcome {
+  padding: 14px 18px 0;
+  font-size: 13px;
+  color: var(--muted);
+  font-style: italic;
+}
+
+.head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 18px 12px;
+}
+
+.brand {
+  font-size: 22px;
+  letter-spacing: 0.06em;
+  font-weight: 400;
+}
+
+.toggle {
+  position: relative;
+  display: inline-block;
+  width: 44px;
+  height: 24px;
+  cursor: pointer;
+}
+
+.toggle input {
+  opacity: 0;
+  width: 0;
+  height: 0;
+  position: absolute;
+}
+
+.track {
+  position: absolute;
+  inset: 0;
+  background: rgba(42, 37, 64, 0.2);
+  border-radius: 999px;
+  transition: background 160ms ease;
+}
+
+.dot {
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 20px;
+  height: 20px;
+  background: #fff;
+  border-radius: 50%;
+  transition: transform 160ms ease;
+}
+
+.toggle input:checked + .track {
+  background: var(--accent);
+}
+
+.toggle input:checked + .track .dot {
+  transform: translateX(20px);
+}
+
+.section {
+  border-top: 1px solid rgba(42, 37, 64, 0.12);
+  padding: 14px 18px;
+}
+
+.section h2 {
+  margin: 0;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--muted);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.section .hint {
+  font-size: 10px;
+  font-weight: 400;
+  text-transform: none;
+  letter-spacing: 0;
+  font-style: italic;
+  opacity: 0.6;
+}
+
+.content-options {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.content-options label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  padding: 6px 4px;
+  border-radius: 4px;
+}
+
+.content-options label:hover {
+  background: rgba(42, 37, 64, 0.05);
+}
+
+.content-options input[type="radio"] {
+  accent-color: var(--accent);
+}
+
+.ai-tag {
+  font-size: 10px;
+  background: var(--accent);
+  color: #fff;
+  padding: 1px 5px;
+  border-radius: 3px;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  margin-left: 4px;
+}
+
+.foot {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 18px;
+  border-top: 1px solid rgba(42, 37, 64, 0.12);
+  font-size: 11px;
+  color: var(--muted);
+}

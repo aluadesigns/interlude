@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Interlude</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div id="welcome" class="welcome" hidden>
+    Welcome — pick how Interlude should fill your ad time.
+  </div>
+
+  <header class="head">
+    <div class="brand">interlude</div>
+    <label class="toggle">
+      <input type="checkbox" id="enabled" checked>
+      <span class="track"><span class="dot"></span></span>
+    </label>
+  </header>
+
+  <section class="section open" data-section="content">
+    <h2>Content</h2>
+    <div class="content-options">
+      <label><input type="radio" name="contentMode" value="mindful"> Mindful Moment <span class="ai-tag">AI</span></label>
+      <label><input type="radio" name="contentMode" value="quotes"> Curated Quotes</label>
+      <label><input type="radio" name="contentMode" value="breathing"> Breathing</label>
+      <label><input type="radio" name="contentMode" value="animals"> Cute Animals</label>
+      <label><input type="radio" name="contentMode" value="minimal"> Minimal</label>
+      <label><input type="radio" name="contentMode" value="surprise"> Surprise me</label>
+    </div>
+  </section>
+
+  <section class="section" data-section="reminders">
+    <h2>My Reminders <span class="hint">(unit 6)</span></h2>
+  </section>
+
+  <section class="section" data-section="theme">
+    <h2>Theme <span class="hint">(unit 6)</span></h2>
+  </section>
+
+  <section class="section" data-section="frequency">
+    <h2>Frequency <span class="hint">(unit 6)</span></h2>
+  </section>
+
+  <section class="section" data-section="ai">
+    <h2>AI <span class="hint">(unit 3 / 6)</span></h2>
+  </section>
+
+  <footer class="foot">
+    <span id="status">Interlude is on</span>
+    <span class="version" id="version"></span>
+  </footer>
+
+  <script src="../shared/namespace.js"></script>
+  <script src="../shared/constants.js"></script>
+  <script src="../shared/settings.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>

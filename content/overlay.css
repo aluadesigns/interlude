@@ -1,0 +1,9 @@
+/* overlay.css — base styles for the shadow-DOM card.
+ * Real theming (gradient, font, accent vars) lands in Unit 6.
+ * Keep this file minimal; per-card visual rules live in render-card.js.
+ */
+
+:host {
+  all: initial;
+  display: block;
+}
