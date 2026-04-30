@@ -1,45 +1,68 @@
 # Interlude
 
-A Chrome extension that replaces ads with calming content — AI-generated mindful moments, curated quotes, breathing exercises, cute animals, your own custom reminders, or a clean themed card. The replacement card mirrors the underlying ad's skip behavior 1:1, so you can skip it the same way you'd skip a YouTube ad.
+> **time for a pause.**
 
-> Class project. Vanilla JS, no build step, Manifest V3. The plan lives in [`docs/plans/2026-04-29-001-feat-interlude-chrome-extension-plan.md`](docs/plans/2026-04-29-001-feat-interlude-chrome-extension-plan.md).
+A Chrome extension that replaces ads with calming content — a curated quote, a guided breathing exercise, a quiet creature, your own words, or just clean themed space. The replacement card mirrors the underlying ad's skip behavior, so you can skip it the way you'd skip a YouTube ad.
 
-## Load the extension
+Class project, vanilla JavaScript, Manifest V3, no build step.
 
-1. Open `chrome://extensions`.
-2. Enable **Developer mode** (top right).
-3. Click **Load unpacked** and pick this repo's root directory.
-4. Pin the Interlude icon for easy access.
+---
 
-## (Optional) Enable AI quotes
+## Install (load unpacked)
 
-Interlude uses your own Anthropic API key (BYOK) to generate time-of-day-aware "Mindful Moments." Without a key, you still get curated quotes, breathing, animals, etc.
+1. **Download** — clone this repo, or grab the latest `interlude-vX.Y.Z.zip` from [Releases](../../releases) and unzip it.
+2. Open **`chrome://extensions`** in Chrome.
+3. Toggle **Developer mode** on (top right of that page).
+4. Click **Load unpacked** and pick the unzipped folder (the one containing `manifest.json`).
+5. Click the puzzle-piece icon in your Chrome toolbar → pin **Interlude** so it stays visible.
 
-1. Get a key at [console.anthropic.com](https://console.anthropic.com/).
-2. Open the Interlude popup → **AI** section → paste the key.
+That's it. Visit YouTube, hit play on a video, and when an ad would play you'll see the calming card instead.
 
-The key is stored in `chrome.storage.local` on your machine and is never synced anywhere.
+---
 
-## Run tests
+## Customize
 
-```bash
-node --test tests/*.test.js
-```
+Click the Interlude toolbar icon for the popup (master toggle + content picker), or click **customize** to open the full options page.
 
-No npm install. No dependencies. Pure-logic modules use Node's built-in `node:test`. DOM-coupled code is verified manually using the scenarios listed per implementation unit in the plan.
+In options you can:
 
-## Status
+- Pick one or more **content modes**: a calming quote (with genre — mindfulness, stoic, poetic, zen, or AI-generated time-of-day), a quiet creature image, a breathing exercise (box / 4-7-8 / diaphragmatic deep), your own custom reminders, or nothing
+- Pick a **font** for the calming card (Helvetica, Inter, Iowan Old Style, Georgia, Arial, Arial Narrow)
+- Pick a **card background color** and **text color** by clicking the color wheel, naming the color, and saving it to your personal palette
+- Type your own reminders, one per line, that show during ads when "your own" is selected
 
-**Units 1, 2, and 4 landed.** What works today:
+Settings save automatically.
 
-- **Loadable MV3 extension** with manifest, service worker, popup, and two content scripts (YouTube + general-web stub).
-- **`Interlude.settings`** — `chrome.storage.sync`-backed settings with versioned schema, idempotent migrations, deep-merge patches, onChanged subscription.
-- **Content providers** — 30 voice-anchored curated quotes (Mary Oliver / Marcus Aurelius / Thich Nhat Hanh+), three breathing patterns (box / 4-7-8 / deep), `dog.ceo` cute-animal fetcher with bundled fallback, custom-reminders provider, minimal mode, and a dispatcher that honors `contentMode` × `remindersMode` with a 10-minute throttle gate.
-- **YouTube ad detection** — MutationObserver on `.html5-video-player`'s `ad-showing` class. Card mounts on ad start; audio mutes (with a `volumechange` enforcer that fights YouTube re-enabling it); breathing animation respects `prefers-reduced-motion`. Multi-ad-pod handling via `ended` event listener. SPA navigation handled via `yt-navigate-finish`. Master-toggle teardown.
-- **Skip mirroring** (best-effort) — our Skip button surfaces only when YouTube's own skip is visible; clicking it tries `clickElementHard` + `video.currentTime = duration` + `playbackRate = 16`, then unmounts. If the skip "took," the user goes straight to the real video; if YouTube's hardening rejected it, the user briefly sees the ad with YouTube's own skip button and clicks it themselves. The `suppressUntilAdEnds` flag prevents the overlay from flashing back over them.
-- **20 unit tests** passing (`node --test tests/*.test.js`) — settings, content providers, throttle, time slot boundaries, animals fallback, surprise distribution.
+## (Optional) AI quotes
 
-**Not yet built** (see the plan for details):
-- Unit 3: Anthropic API integration with prompt caching for time-of-day-aware "Mindful Moments"
-- Unit 5: General-web ad detection + replacement
-- Unit 6: Popup polish + full theming + custom-reminders editor + AI-status banner
+If you want the **AI · time of day** quote genre to use real Anthropic-generated mindful moments:
+
+1. Get an API key at [console.anthropic.com](https://console.anthropic.com/).
+2. *(coming soon — the AI genre currently shows curated quotes labeled with the time-of-day slot. The real Anthropic integration is the next planned unit.)*
+
+---
+
+## What's under the hood
+
+- **Manifest V3** with a service-worker background, two content scripts (YouTube + general web), popup UI, and full options page.
+- **Pure logic** (settings store, content providers, dispatcher, throttle) is unit-tested with `node:test`. Run the suite with `node --test tests/*.test.js`.
+- **Multi-ad pod handling** on YouTube — the calming card stays muted continuously across back-to-back ads in a pod and only restores audio when the whole pod ends.
+- **Honest skip behavior** — clicking the card's Skip button best-efforts to fast-forward the underlying ad video. YouTube's hardening (isTrusted, MSE) means this isn't 100% reliable, but the visual + audio replacement always works.
+- **Logo intro animation** — a 2-second `inter [ ] lude` opener that slides into `[ interlude ]` before each session's first calming card.
+
+## Privacy
+
+Interlude runs entirely on your machine. No analytics, no tracking, no data leaves your browser except for:
+
+- **dog.ceo** — only when you select "image" content mode and a card mounts; we fetch a random dog image. No identifying info is sent.
+- **api.anthropic.com** — only when you enable AI quotes AND have entered your own API key. Requests go directly from your browser to Anthropic.
+
+Your settings, custom reminders, named color palette, and (if entered) Anthropic API key live in `chrome.storage` on your machine. Nothing is uploaded.
+
+## Tested on
+
+- Google Chrome (Manifest V3) on macOS
+
+## License
+
+MIT.

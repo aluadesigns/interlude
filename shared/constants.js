@@ -1,40 +1,39 @@
 (function (root) {
-  const SETTINGS_VERSION = 1;
+  const SETTINGS_VERSION = 2;
   const SETTINGS_KEY = 'interludeSettings';
 
-  const CONTENT_MODES = ['mindful', 'quotes', 'breathing', 'animals', 'minimal', 'surprise'];
-  const REMINDERS_MODES = ['builtin-only', 'mix', 'only-mine'];
+  // Content modes are now multi-select. The user can have any subset
+  // active; the provider picks one at random for each impression.
+  const CONTENT_MODES = ['quote', 'image', 'breathing', 'custom', 'minimal'];
+
+  // Sub-options revealed only when the parent content mode is selected.
+  const QUOTE_GENRES = ['mindfulness', 'stoic', 'poetic', 'zen', 'ai'];
+  const IMAGE_SOURCES = ['random', 'nature', 'upload'];
   const BREATHING_PATTERNS = ['box', '4-7-8', 'deep'];
 
-  const GRADIENTS = [
-    'lavender-dusk',
-    'sage-garden',
-    'warm-earth',
-    'ocean-calm',
-    'sandstone',
-    'slate-mist'
-  ];
-
-  const FONTS = ['serif-elegant', 'serif-modern', 'sans-clean', 'sans-warm'];
-
-  const ACCENT_PALETTE = [
-    '#7d6f9e', '#9d8ec0', '#5a8068', '#7ea88e',
-    '#a9826b', '#c9a98f', '#5d7e8c', '#82a3b1',
-    '#b89a7a', '#d4b896', '#5e6a7a', '#8694a3'
+  // Font picker is now a single string family the user picks freely.
+  const FONTS = [
+    { id: 'helvetica',  family: '"Helvetica Neue", Helvetica, Arial, sans-serif',     label: 'Helvetica Neue' },
+    { id: 'inter',      family: '"Inter", "Helvetica Neue", sans-serif',              label: 'Inter' },
+    { id: 'iowan',      family: '"Iowan Old Style", "Palatino", serif',               label: 'Iowan Old Style' },
+    { id: 'georgia',    family: 'Georgia, "Hoefler Text", serif',                     label: 'Georgia' },
+    { id: 'arial',      family: 'Arial, Helvetica, sans-serif',                       label: 'Arial' },
+    { id: 'arial-narrow', family: '"Arial Narrow", "Helvetica Neue Condensed", sans-serif', label: 'Arial Narrow' }
   ];
 
   const DEFAULT_SETTINGS = {
     version: SETTINGS_VERSION,
     enabled: true,
-    contentMode: 'mindful',
-    remindersMode: 'builtin-only',
+    contentModes: ['quote'],
+    quoteGenre: 'mindfulness',
+    imageSource: 'random',
     breathingPattern: 'box',
     aiEnabled: true,
     throttleMinutes: 10,
     theme: {
-      gradient: 'lavender-dusk',
-      accent: '#7d6f9e',
-      font: 'serif-elegant'
+      font: 'helvetica',
+      cardBackground: '#e8e4f0',
+      textColor: '#1a1a1a'
     }
   };
 
@@ -42,11 +41,10 @@
     SETTINGS_VERSION,
     SETTINGS_KEY,
     CONTENT_MODES,
-    REMINDERS_MODES,
+    QUOTE_GENRES,
+    IMAGE_SOURCES,
     BREATHING_PATTERNS,
-    GRADIENTS,
     FONTS,
-    ACCENT_PALETTE,
     DEFAULT_SETTINGS
   };
 

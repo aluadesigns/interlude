@@ -1,0 +1,731 @@
+/* preview.css v2 — DESIGN PREVIEW ONLY. Not loaded by the extension.
+ * Open preview/index.html directly in your browser.
+ *
+ * Layout: two-column (label left / options right). Big Arial Narrow
+ * headers, regular Arial body. No monospace caps. Selected options
+ * wrapped in [ ]. Sub-options reveal only when their parent is selected.
+ */
+
+:root {
+  --bg: #fbf9f4;          /* very light cream — barely off-white */
+  --bg-elev: #ffffff;
+  --fg: #111111;
+  --fg-soft: #1f1f1f;
+  --muted: #6b6b6b;
+  --soft: #b3b3b3;
+  --hairline: #d9d6cf;
+  --hairline-strong: #b8b4ab;
+  --accent: #1a1a1a;
+  --display: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  --body: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background: #2a2a2a;
+  color: var(--fg);
+  font-family: var(--body);
+  font-size: 16px;
+  line-height: 1.5;
+  letter-spacing: 0.005em;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ---------- reviewer chrome (not part of the app) ---------- */
+
+.reviewer-bar {
+  display: flex;
+  gap: 18px;
+  align-items: baseline;
+  padding: 14px 24px;
+  background: #1a1a1a;
+  color: #d6d4cd;
+  font-family: var(--body);
+  font-size: 12px;
+  letter-spacing: 0.02em;
+}
+.reviewer-bar > span:first-child { color: #ffffff; font-weight: 700; }
+.reviewer-meta { opacity: 0.6; }
+
+.reviewer-stage {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 32px;
+  padding: 32px;
+  min-height: calc(100vh - 44px);
+}
+
+.frame {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.frame-label {
+  font-family: var(--body);
+  font-size: 11px;
+  color: #888;
+  letter-spacing: 0.04em;
+}
+
+/* ============================================================ */
+/*   SHARED — logo, slogan                                       */
+/* ============================================================ */
+
+.logo {
+  font-family: var(--display);
+  font-size: 28px;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  line-height: 1;
+  color: var(--fg);
+  display: flex;
+  align-items: baseline;
+  gap: 4px;
+}
+.logo .brk { color: var(--soft); letter-spacing: 0.04em; }
+
+.slogan {
+  margin: 4px 0 0;
+  font-family: var(--body);
+  font-size: 13px;
+  font-style: italic;
+  color: var(--muted);
+  letter-spacing: 0.01em;
+}
+
+.logo-small {
+  font-size: 22px;
+  color: var(--muted);
+  margin-bottom: 28px;
+}
+.logo-small .brk { color: var(--soft); }
+
+/* big poster-style display header */
+.display {
+  font-family: var(--display);
+  font-size: 88px;
+  font-weight: 500;
+  letter-spacing: -0.03em;
+  line-height: 0.95;
+  margin: 0;
+  color: var(--fg);
+  display: flex;
+  flex-direction: column;
+}
+.display em {
+  font-style: italic;
+  font-weight: 500;
+}
+
+.display-sub {
+  margin: 24px 0 0;
+  max-width: 540px;
+  font-size: 16px;
+  color: var(--muted);
+  line-height: 1.55;
+}
+
+/* ============================================================ */
+/*   POPUP                                                       */
+/* ============================================================ */
+
+.popup {
+  position: relative;
+  width: 360px;
+  min-height: 460px;
+  padding: 32px 26px 28px;
+  background: var(--bg);
+  border-radius: 4px;
+  box-shadow: 0 14px 40px rgba(0,0,0,0.35);
+}
+
+.popup-head { margin-bottom: 22px; }
+
+.toggle-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 0;
+  border-top: 1px solid var(--hairline);
+  border-bottom: 1px solid var(--hairline);
+  margin-bottom: 22px;
+}
+.toggle-label { font-size: 14px; color: var(--fg); }
+
+.toggle {
+  position: relative;
+  display: inline-block;
+  width: 38px;
+  height: 22px;
+  cursor: pointer;
+}
+.toggle input { position: absolute; opacity: 0; width: 0; height: 0; }
+.track {
+  position: absolute;
+  inset: 0;
+  background: var(--soft);
+  border-radius: 999px;
+  transition: background 280ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+.dot {
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 18px;
+  height: 18px;
+  background: #ffffff;
+  border-radius: 50%;
+  transition: transform 280ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+.toggle input:checked + .track { background: var(--fg); }
+.toggle input:checked + .track .dot { transform: translateX(16px); }
+
+.popup-section { margin-bottom: 18px; }
+
+.section-label-small {
+  margin: 0 0 10px;
+  font-family: var(--display);
+  font-size: 16px;
+  font-weight: 500;
+  color: var(--fg);
+  letter-spacing: -0.005em;
+}
+
+.popup-opts {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+}
+.popup-opts li > label {
+  display: block;
+  padding: 6px 0;
+  cursor: pointer;
+  font-size: 17px;
+  color: var(--muted);
+  transition: color 220ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+.popup-opts input[type="radio"] { position: absolute; opacity: 0; pointer-events: none; }
+.popup-opts li > label:hover { color: var(--fg); }
+.popup-opts li > label:has(input:checked) { color: var(--fg); }
+.popup-opts li > label:has(input:checked) span::before { content: '[ '; color: var(--accent); }
+.popup-opts li > label:has(input:checked) span::after  { content: ' ]'; color: var(--accent); }
+
+.customize {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+  width: 100%;
+  margin-top: 8px;
+  padding: 14px 16px;
+  background: transparent;
+  border: 1px solid var(--hairline);
+  border-radius: 2px;
+  font-family: var(--body);
+  cursor: pointer;
+  text-align: left;
+  transition: background 240ms ease, border-color 240ms ease;
+}
+.customize:hover { background: var(--bg-elev); border-color: var(--fg); }
+.customize-label { font-size: 14px; color: var(--fg); }
+.customize-meta { font-size: 12px; color: var(--muted); font-style: italic; }
+
+/* ============================================================ */
+/*   OPTIONS PAGE — two-column layout                            */
+/* ============================================================ */
+
+.options {
+  position: relative;
+  width: 1040px;
+  min-height: 1100px;
+  padding: 80px 80px 72px;
+  background: var(--bg);
+  border-radius: 4px;
+  box-shadow: 0 14px 40px rgba(0,0,0,0.35);
+}
+
+.options-head {
+  margin-bottom: 80px;
+}
+
+/* ---------- the row pattern: label-left / body-right ---------- */
+
+.row {
+  display: grid;
+  grid-template-columns: 240px 1fr;
+  gap: 64px;
+  padding: 56px 0;
+  border-top: 1px solid var(--hairline-strong);
+}
+
+.row-label {
+  position: sticky;
+  top: 32px;
+  align-self: flex-start;
+}
+
+.big-header {
+  font-family: var(--display);
+  font-size: 48px;
+  font-weight: 500;
+  letter-spacing: -0.025em;
+  line-height: 1;
+  margin: 0 0 4px;
+  color: var(--fg);
+}
+
+.row-sub {
+  margin: 0;
+  font-size: 14px;
+  color: var(--muted);
+  font-style: italic;
+}
+
+/* ---------- content list: single vertical column with hairline
+ * separators between cells. Cells stay compact when collapsed and
+ * grow only when their option is selected (the .sub reveal pushes
+ * everything below it down naturally — no shared row height to
+ * trip on, no balanced column algorithm spreading items apart).         */
+
+.content-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.content-cell {
+  padding: 14px 0;
+  border-top: 1px solid var(--hairline);
+}
+.content-cell:first-child { border-top: none; padding-top: 0; }
+.content-cell:last-child  { padding-bottom: 0; }
+
+/* The opt label — clickable area for the main option */
+.opt {
+  position: relative;
+  display: inline-block;
+  cursor: pointer;
+  padding: 4px 0;
+  user-select: none;
+}
+
+.opt input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.opt-label {
+  font-size: 22px;
+  color: var(--muted);
+  transition: color 240ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.opt:hover .opt-label { color: var(--fg); }
+
+.opt:has(input:checked) .opt-label {
+  color: var(--fg);
+}
+
+.opt:has(input:checked) .opt-label::before {
+  content: '[ ';
+  color: var(--accent);
+}
+.opt:has(input:checked) .opt-label::after {
+  content: ' ]';
+  color: var(--accent);
+}
+
+/* ---------- conditional sub-content ---------- */
+
+.sub {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  transition: grid-template-rows 320ms cubic-bezier(0.4, 0, 0.2, 1),
+              opacity 220ms 80ms ease;
+  margin-top: 0;
+}
+
+.sub > * {
+  overflow: hidden;
+  min-height: 0;
+}
+
+.content-cell:has(input[name="content"]:checked) .sub {
+  grid-template-rows: 1fr;
+  opacity: 1;
+  margin-top: 14px;
+}
+
+.sub-label {
+  margin: 0 0 10px;
+  font-size: 12px;
+  color: var(--muted);
+  letter-spacing: 0.01em;
+  font-style: italic;
+}
+
+.sub-opts {
+  list-style: none;
+  margin: 0 0 12px;
+  padding: 0;
+}
+
+.sub-opts li > label {
+  position: relative;
+  display: block;
+  padding: 5px 0;
+  cursor: pointer;
+  font-size: 16px;
+  color: var(--muted);
+  transition: color 200ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+.sub-opts li > label:hover { color: var(--fg); }
+.sub-opts input[type="radio"] { position: absolute; opacity: 0; pointer-events: none; }
+
+.sub-opts li > label:has(input:checked) { color: var(--fg); }
+.sub-opts li > label:has(input:checked) > span:first-of-type::before { content: '[ '; color: var(--accent); }
+.sub-opts li > label:has(input:checked) > span:first-of-type::after  { content: ' ]'; color: var(--accent); }
+
+/* breathing patterns — multi-line option labels */
+.sub-opts.patterns li > label {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 4px;
+  padding: 12px 0;
+  border-top: 1px solid var(--hairline);
+}
+.sub-opts.patterns li:first-child > label { border-top: none; }
+
+.pat-name {
+  font-size: 18px;
+  color: var(--muted);
+  transition: color 200ms ease;
+}
+.sub-opts.patterns li > label:has(input:checked) .pat-name {
+  color: var(--fg);
+}
+.sub-opts.patterns li > label:has(input:checked) .pat-name::before { content: '[ '; color: var(--accent); }
+.sub-opts.patterns li > label:has(input:checked) .pat-name::after  { content: ' ]'; color: var(--accent); }
+
+.pat-meta {
+  font-size: 13px;
+  color: var(--muted);
+  font-style: italic;
+}
+.pat-source {
+  font-size: 12px;
+  color: var(--soft);
+  font-style: italic;
+  line-height: 1.5;
+  margin-top: 2px;
+}
+
+/* upload button */
+.upload-btn {
+  margin-top: 8px;
+  padding: 8px 14px;
+  background: transparent;
+  border: 1px solid var(--hairline);
+  border-radius: 2px;
+  font-family: var(--body);
+  font-size: 13px;
+  color: var(--fg);
+  cursor: pointer;
+  transition: border-color 200ms ease, background 200ms ease;
+}
+.upload-btn:hover { border-color: var(--fg); background: var(--bg-elev); }
+
+/* textarea for "your own" */
+textarea {
+  width: 100%;
+  min-height: 110px;
+  padding: 14px 16px;
+  background: var(--bg-elev);
+  border: 1px solid var(--hairline);
+  border-radius: 2px;
+  font-family: var(--body);
+  font-size: 15px;
+  line-height: 1.55;
+  color: var(--fg);
+  resize: vertical;
+  outline: none;
+  transition: border-color 200ms ease;
+}
+textarea::placeholder { color: var(--soft); }
+textarea:focus { border-color: var(--fg); }
+
+.sub-foot {
+  margin: 6px 0 0;
+  font-size: 12px;
+  color: var(--soft);
+  font-style: italic;
+}
+
+/* ---------- style section blocks ---------- */
+
+.style-block {
+  margin-bottom: 48px;
+}
+.style-block:last-child { margin-bottom: 0; }
+
+.block-label {
+  margin: 0 0 14px;
+  font-size: 14px;
+  color: var(--muted);
+  font-style: italic;
+}
+
+/* fonts */
+.font-opts {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  column-gap: 32px;
+}
+.font-opts li > label {
+  position: relative;
+  display: block;
+  padding: 8px 0;
+  cursor: pointer;
+}
+.font-opts input { position: absolute; opacity: 0; pointer-events: none; }
+.font-opts .opt-label {
+  font-size: 22px;
+  color: var(--muted);
+  transition: color 240ms ease;
+}
+.font-opts li > label:hover .opt-label { color: var(--fg); }
+
+/* ---------- color picker: wheel + named saved colors ----------
+ *
+ * Idea: instead of pre-curating colors, the user picks one from the
+ * native color wheel, names it, and the named color appears next to
+ * the wheel. Their personal palette grows over time.
+ *
+ * In the live extension, the saved colors live in chrome.storage.local;
+ * naming flow happens via a small inline input that appears after the
+ * native picker closes. In this static preview, the saved colors are
+ * just mocked.                                                          */
+
+.block-hint {
+  margin: -10px 0 14px;
+  font-size: 12px;
+  color: var(--soft);
+  font-style: italic;
+}
+
+.palette-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 22px;
+  flex-wrap: wrap;
+}
+
+.wheel {
+  position: relative;
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+  flex: none;
+  background: conic-gradient(
+    from 0deg,
+    #ff6b6b, #ffb45a, #ffe066, #92e07a, #58c6c0, #5a8eff, #b97aff, #ff6bb5, #ff6b6b
+  );
+  box-shadow: inset 0 0 0 2px rgba(255,255,255,0.6),
+              0 2px 6px rgba(0,0,0,0.08);
+  transition: transform 220ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+.wheel:hover { transform: scale(1.06); }
+
+.wheel input[type="color"] {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.wheel-label {
+  font-family: var(--body);
+  font-size: 11px;
+  font-style: italic;
+  color: #ffffff;
+  text-shadow: 0 1px 2px rgba(0,0,0,0.4);
+  pointer-events: none;
+  letter-spacing: 0.02em;
+}
+
+.saved-colors {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  align-items: flex-start;
+  gap: 18px;
+  flex-wrap: wrap;
+}
+
+.saved {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+}
+
+/* tiny × to remove a saved color, only visible on hover */
+.saved-remove {
+  position: absolute;
+  top: -4px;
+  right: -8px;
+  width: 18px;
+  height: 18px;
+  border: none;
+  border-radius: 50%;
+  background: var(--fg);
+  color: #ffffff;
+  font-size: 14px;
+  line-height: 1;
+  padding: 0;
+  cursor: pointer;
+  opacity: 0;
+  transition: opacity 160ms ease;
+  display: grid;
+  place-items: center;
+}
+.saved:hover .saved-remove { opacity: 1; }
+.saved-remove:hover { background: #b35a5a; }
+
+.saved-swatch {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: var(--c);
+  box-shadow: inset 0 0 0 1px rgba(0,0,0,0.10);
+  transition: transform 200ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.saved:hover .saved-swatch { transform: scale(1.08); }
+
+.saved.is-selected .saved-swatch {
+  outline: 2px solid var(--fg);
+  outline-offset: 3px;
+}
+
+.saved-name {
+  font-size: 12px;
+  color: var(--muted);
+  font-style: italic;
+  letter-spacing: 0.005em;
+  white-space: nowrap;
+}
+
+.saved.is-selected .saved-name { color: var(--fg); }
+
+.palette-hint {
+  margin: 14px 0 0;
+  font-size: 12px;
+  color: var(--soft);
+  font-style: italic;
+}
+
+/* ---------- naming row that appears after picking a color ---------- */
+
+.naming {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 10px 6px 6px;
+  background: var(--bg-elev);
+  border: 1px solid var(--hairline);
+  border-radius: 999px;
+}
+
+.naming[hidden] { display: none; }
+
+.naming-swatch {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: #888;
+  box-shadow: inset 0 0 0 1px rgba(0,0,0,0.10);
+  flex: none;
+}
+
+.naming-input {
+  font-family: var(--body);
+  font-size: 14px;
+  border: none;
+  background: transparent;
+  padding: 4px 0;
+  outline: none;
+  width: 160px;
+  color: var(--fg);
+  font-style: italic;
+}
+.naming-input::placeholder { color: var(--soft); }
+
+.naming-save,
+.naming-cancel {
+  font-family: var(--body);
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  padding: 4px 8px;
+  border-radius: 999px;
+  transition: color 200ms ease, background 200ms ease;
+}
+
+.naming-save {
+  font-size: 13px;
+  color: var(--fg);
+  background: #ffffff;
+  box-shadow: inset 0 0 0 1px var(--hairline);
+}
+.naming-save:hover {
+  background: var(--fg);
+  color: #ffffff;
+  box-shadow: none;
+}
+
+.naming-cancel {
+  font-size: 18px;
+  color: var(--muted);
+  line-height: 1;
+  padding: 2px 8px;
+}
+.naming-cancel:hover { color: var(--fg); }
+
+/* ---------- options footer ---------- */
+
+.options-foot {
+  margin-top: 56px;
+  padding-top: 32px;
+  border-top: 1px solid var(--hairline);
+}
+
+.foot-display {
+  font-family: var(--body);
+  font-size: 16px;
+  color: var(--muted);
+  font-style: italic;
+  margin: 0;
+}

@@ -2,53 +2,44 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <title>Interlude</title>
+  <title>interlude</title>
   <link rel="stylesheet" href="popup.css">
 </head>
 <body>
-  <div id="welcome" class="welcome" hidden>
-    Welcome — pick how Interlude should fill your ad time.
-  </div>
+  <header class="popup-head">
+    <div class="logo">
+      <span>inter</span><span class="brk">[&nbsp;&nbsp;]</span><span>lude</span>
+    </div>
+    <p class="slogan">time for a pause.</p>
+  </header>
 
-  <header class="head">
-    <div class="brand">interlude</div>
+  <div class="toggle-row">
+    <span class="toggle-label">interlude is on</span>
     <label class="toggle">
       <input type="checkbox" id="enabled" checked>
       <span class="track"><span class="dot"></span></span>
     </label>
-  </header>
+  </div>
 
-  <section class="section open" data-section="content">
-    <h2>Content</h2>
-    <div class="content-options">
-      <label><input type="radio" name="contentMode" value="mindful"> Mindful Moment <span class="ai-tag">AI</span></label>
-      <label><input type="radio" name="contentMode" value="quotes"> Curated Quotes</label>
-      <label><input type="radio" name="contentMode" value="breathing"> Breathing</label>
-      <label><input type="radio" name="contentMode" value="animals"> Cute Animals</label>
-      <label><input type="radio" name="contentMode" value="minimal"> Minimal</label>
-      <label><input type="radio" name="contentMode" value="surprise"> Surprise me</label>
-    </div>
+  <section class="popup-section">
+    <h2 class="section-label">content</h2>
+    <ul class="popup-opts" id="content-list">
+      <li><label><input type="checkbox" name="content" value="quote">  <span>quote</span></label></li>
+      <li><label><input type="checkbox" name="content" value="image">  <span>image</span></label></li>
+      <li><label><input type="checkbox" name="content" value="breathing"><span>breathing exercise</span></label></li>
+      <li><label><input type="checkbox" name="content" value="custom"> <span>your own</span></label></li>
+      <li><label><input type="checkbox" name="content" value="minimal"><span>nothing</span></label></li>
+    </ul>
   </section>
 
-  <section class="section" data-section="reminders">
-    <h2>My Reminders <span class="hint">(unit 6)</span></h2>
-  </section>
+  <button id="customize" class="customize">
+    <span class="customize-label">customize</span>
+    <span class="customize-meta">font · color · your words</span>
+  </button>
 
-  <section class="section" data-section="theme">
-    <h2>Theme <span class="hint">(unit 6)</span></h2>
-  </section>
-
-  <section class="section" data-section="frequency">
-    <h2>Frequency <span class="hint">(unit 6)</span></h2>
-  </section>
-
-  <section class="section" data-section="ai">
-    <h2>AI <span class="hint">(unit 3 / 6)</span></h2>
-  </section>
-
-  <footer class="foot">
-    <span id="status">Interlude is on</span>
-    <span class="version" id="version"></span>
+  <footer class="popup-foot">
+    <span id="status">interlude is on</span>
+    <span class="ver" id="version"></span>
   </footer>
 
   <script src="../shared/namespace.js"></script>

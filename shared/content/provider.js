@@ -59,88 +59,66 @@
     const random = opts.random;
     const date   = opts.now ? new Date(opts.now()) : new Date();
 
-    if (contentMode === 'mindful') {
-      // Real AI fetch lands in Unit 3. For now return a curated quote
-      // labeled as a mindful moment so the rest of the system is
-      // exercisable end-to-end.
-      const slot = getCurrentSlot(date);
+    if (contentMode === 'quote') {
+      const genre = settings.quoteGenre || 'mindfulness';
+      // 'ai · time of day' is the genre that triggers the Anthropic
+      // generator (lands in Unit 3). For now it returns a curated quote
+      // labeled with the time-of-day slot so the system is exercisable.
+      if (genre === 'ai') {
+        const slot = getCurrentSlot(date);
+        const q = builtin.next(random);
+        return { type: 'quote', payload: { text: q.text, author: q.author }, sourceLabel: 'AI · ' + slot };
+      }
       const q = builtin.next(random);
-      return {
-        type: 'mindful',
-        payload: { text: q.text, author: q.author },
-        sourceLabel: 'Curated · ' + slot
-      };
-    }
-
-    if (contentMode === 'quotes') {
-      // Quote source resolution honors remindersMode below.
-      return null;
+      return { type: 'quote', payload: { text: q.text, author: q.author }, sourceLabel: 'Curated · ' + genre };
     }
 
     if (contentMode === 'breathing') {
       const pattern = breathing.get(settings.breathingPattern || 'box');
-      return {
-        type: 'breathing',
-        payload: { name: pattern.name, phases: pattern.phases },
-        sourceLabel: pattern.name
-      };
+      return { type: 'breathing', payload: { name: pattern.name, phases: pattern.phases }, sourceLabel: pattern.name };
     }
 
-    if (contentMode === 'animals') {
+    if (contentMode === 'image') {
+      const source = settings.imageSource || 'random';
+      // 'upload' isn't fully wired (UI present but no upload pipeline).
+      // Fall back to bundled until it's implemented.
+      if (source === 'upload') {
+        return { type: 'animal', payload: { imageUrl: animals.FALLBACK_IMAGES[0], caption: '' }, sourceLabel: 'Yours' };
+      }
       const a = await animals.fetchOne({ fetcher: opts.fetcher, random });
-      return {
-        type: 'animal',
-        payload: { imageUrl: a.imageUrl, caption: a.caption },
-        sourceLabel: a.source === 'dog.ceo' ? 'dog.ceo' : 'Bundled'
-      };
+      const label = source === 'nature' ? 'nature' : (a.source === 'dog.ceo' ? 'dog.ceo' : 'Bundled');
+      return { type: 'animal', payload: { imageUrl: a.imageUrl, caption: a.caption }, sourceLabel: label };
     }
 
     if (contentMode === 'minimal') {
       return minimal.next();
     }
 
-    if (contentMode === 'surprise') {
-      const enabled = ['mindful', 'quotes', 'breathing', 'animals', 'minimal'];
-      const pick = pickWeighted(enabled, random);
-      if (pick === 'quotes') return dispatchQuotes(settings, opts);
-      return dispatchOnce(pick, settings, opts);
+    if (contentMode === 'custom') {
+      const customReminder = await custom.next({ random });
+      if (customReminder) {
+        return { type: 'reminder', payload: customReminder, sourceLabel: 'Yours' };
+      }
+      // Empty list — fall back to a curated quote rather than render nothing.
+      const q = builtin.next(random);
+      return { type: 'quote', payload: q, sourceLabel: 'Curated' };
     }
 
     // Unknown mode → safest fallback.
     return minimal.next();
   }
 
-  async function dispatchQuotes(settings, opts) {
-    const random = opts.random;
-    const remindersMode = settings.remindersMode || 'builtin-only';
-
-    if (remindersMode === 'builtin-only') {
-      const q = builtin.next(random);
-      return { type: 'quote', payload: q, sourceLabel: 'Curated' };
+  function resolveSelectedModes(settings) {
+    // Prefer the new contentModes array; fall back to legacy contentMode
+    // for tests / migrations not yet applied.
+    if (Array.isArray(settings.contentModes) && settings.contentModes.length > 0) {
+      return settings.contentModes;
     }
-
-    const customReminder = await custom.next({ random });
-
-    if (remindersMode === 'only-mine') {
-      if (customReminder) {
-        return { type: 'reminder', payload: customReminder, sourceLabel: 'Yours' };
-      }
-      // Empty reminders list → fall back to built-in with a one-time warning.
-      if (typeof console !== 'undefined' && !provider._warnedEmptyReminders) {
-        console.warn('[interlude] only-mine selected but reminders list is empty; using curated quotes');
-        provider._warnedEmptyReminders = true;
-      }
-      const q = builtin.next(random);
-      return { type: 'quote', payload: q, sourceLabel: 'Curated' };
+    if (typeof settings.contentMode === 'string') {
+      const legacyMap = { mindful: 'quote', quotes: 'quote', animals: 'image', surprise: 'quote' };
+      return [legacyMap[settings.contentMode] || settings.contentMode];
     }
-
-    // mix
-    const useCustom = customReminder && random() < 0.30;
-    if (useCustom) {
-      return { type: 'reminder', payload: customReminder, sourceLabel: 'Yours' };
-    }
-    const q = builtin.next(random);
-    return { type: 'quote', payload: q, sourceLabel: 'Curated' };
+    return ['quote'];
   }
 
   async function next(settings, opts = {}) {
@@ -149,9 +127,6 @@
     const callOpts = { now, random, fetcher: opts.fetcher };
 
     if (settings.enabled === false) {
-      // Caller is responsible for not invoking the dispatcher when
-      // disabled. If they do, return minimal so nothing surprising
-      // renders.
       return minimal.next();
     }
 
@@ -164,12 +139,13 @@
       }
     }
 
-    let payload;
-    if (settings.contentMode === 'quotes') {
-      payload = await dispatchQuotes(settings, callOpts);
-    } else {
-      payload = await dispatchOnce(settings.contentMode || 'mindful', settings, callOpts);
-    }
+    // Multi-select: pick one of the user's selected content modes at
+    // random for this impression. With one mode selected this collapses
+    // to deterministic dispatch; with several selected the user gets
+    // variety across ads without picking 'surprise' explicitly.
+    const modes = resolveSelectedModes(settings);
+    const chosen = pickWeighted(modes, random);
+    const payload = await dispatchOnce(chosen, settings, callOpts);
 
     await writeLastShownAt(now());
     return payload;

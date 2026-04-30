@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>interlude — design preview v2</title>
+  <link rel="stylesheet" href="preview.css">
+</head>
+<body>
+
+  <div class="reviewer-bar">
+    <span>preview v2</span>
+    <span class="reviewer-meta">click options to see selected-bracket behavior + conditional sub-reveals. nothing here is wired to chrome.storage.</span>
+  </div>
+
+  <main class="reviewer-stage">
+
+    <!-- ====================================================== -->
+    <!-- POPUP                                                     -->
+    <!-- ====================================================== -->
+    <section class="frame frame-popup">
+      <div class="frame-label">popup · 360px</div>
+
+      <div class="popup">
+        <header class="popup-head">
+          <div class="logo">
+            <span>inter</span><span class="brk">[&nbsp;&nbsp;]</span><span>lude</span>
+          </div>
+          <p class="slogan">time for a pause</p>
+        </header>
+
+        <div class="toggle-row">
+          <span class="toggle-label">interlude is on</span>
+          <label class="toggle">
+            <input type="checkbox" checked>
+            <span class="track"><span class="dot"></span></span>
+          </label>
+        </div>
+
+        <section class="popup-section">
+          <h2 class="section-label-small">content</h2>
+          <ul class="popup-opts">
+            <li><label><input type="radio" name="popup-content" value="quote" checked><span>quote</span></label></li>
+            <li><label><input type="radio" name="popup-content" value="image"><span>image</span></label></li>
+            <li><label><input type="radio" name="popup-content" value="breath"><span>breathing exercise</span></label></li>
+            <li><label><input type="radio" name="popup-content" value="own"><span>your own</span></label></li>
+            <li><label><input type="radio" name="popup-content" value="none"><span>nothing</span></label></li>
+          </ul>
+        </section>
+
+        <button class="customize">
+          <span class="customize-label">customize</span>
+          <span class="customize-meta">font · color · your words</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- ====================================================== -->
+    <!-- OPTIONS PAGE                                              -->
+    <!-- ====================================================== -->
+    <section class="frame frame-options">
+      <div class="frame-label">options page · full tab</div>
+
+      <div class="options">
+
+        <header class="options-head">
+          <div class="logo logo-small">
+            <span>inter</span><span class="brk">[&nbsp;&nbsp;]</span><span>lude</span>
+          </div>
+          <h1 class="display">
+            <span>time for</span>
+            <span>a <em>pause</em>.</span>
+          </h1>
+          <p class="display-sub">interlude turns the moments you'd spend watching ads into moments of calm. customize what fills that space below.</p>
+        </header>
+
+        <!-- ============== CONTENT SECTION ============== -->
+        <section class="row">
+          <div class="row-label">
+            <h2 class="big-header">content:</h2>
+            <p class="row-sub">select one or more</p>
+          </div>
+
+          <div class="row-body">
+            <ul class="content-list">
+
+              <li class="content-cell">
+                <label class="opt">
+                  <input type="checkbox" name="content" value="quote" checked>
+                  <span class="opt-label">quote</span>
+                </label>
+                <div class="sub">
+                  <p class="sub-label">genre</p>
+                  <ul class="sub-opts">
+                    <li><label><input type="radio" name="genre" value="mindful" checked><span>mindfulness</span></label></li>
+                    <li><label><input type="radio" name="genre" value="stoic"><span>stoic</span></label></li>
+                    <li><label><input type="radio" name="genre" value="poetic"><span>poetic</span></label></li>
+                    <li><label><input type="radio" name="genre" value="zen"><span>zen</span></label></li>
+                    <li><label><input type="radio" name="genre" value="ai"><span>ai · time of day</span></label></li>
+                  </ul>
+                </div>
+              </li>
+
+              <li class="content-cell">
+                <label class="opt">
+                  <input type="checkbox" name="content" value="image">
+                  <span class="opt-label">image</span>
+                </label>
+                <div class="sub">
+                  <p class="sub-label">source</p>
+                  <ul class="sub-opts">
+                    <li><label><input type="radio" name="img-src" value="random" checked><span>cute creatures (online)</span></label></li>
+                    <li><label><input type="radio" name="img-src" value="nature"><span>quiet nature (online)</span></label></li>
+                    <li><label><input type="radio" name="img-src" value="upload"><span>upload your own</span></label></li>
+                  </ul>
+                  <button class="upload-btn">choose a file</button>
+                </div>
+              </li>
+
+              <li class="content-cell">
+                <label class="opt">
+                  <input type="checkbox" name="content" value="breath">
+                  <span class="opt-label">breathing exercise</span>
+                </label>
+                <div class="sub">
+                  <p class="sub-label">pattern</p>
+                  <ul class="sub-opts patterns">
+                    <li>
+                      <label>
+                        <input type="radio" name="pattern" value="box" checked>
+                        <span class="pat-name">box breathing</span>
+                        <span class="pat-meta">in 4 · hold 4 · out 4 · hold 4</span>
+                        <span class="pat-source">used by Navy SEALs and athletes; popularized by Mark Divine, <em>Unbeatable Mind</em></span>
+                      </label>
+                    </li>
+                    <li>
+                      <label>
+                        <input type="radio" name="pattern" value="478">
+                        <span class="pat-name">4 — 7 — 8</span>
+                        <span class="pat-meta">in 4 · hold 7 · out 8</span>
+                        <span class="pat-source">Dr. Andrew Weil, <em>Breathing: The Master Key to Self Healing</em></span>
+                      </label>
+                    </li>
+                    <li>
+                      <label>
+                        <input type="radio" name="pattern" value="deep">
+                        <span class="pat-name">diaphragmatic deep breath</span>
+                        <span class="pat-meta">in 6 · out 6</span>
+                        <span class="pat-source">standard practice; NHS and American Lung Association guidance for stress and anxiety</span>
+                      </label>
+                    </li>
+                  </ul>
+                </div>
+              </li>
+
+              <li class="content-cell">
+                <label class="opt">
+                  <input type="checkbox" name="content" value="own">
+                  <span class="opt-label">your own</span>
+                </label>
+                <div class="sub">
+                  <p class="sub-label">your reminders</p>
+                  <textarea placeholder="one reminder per line. shown when an ad would have played.&#10;&#10;e.g. 'breathe and notice'&#10;'this is enough'"></textarea>
+                  <p class="sub-foot">up to 50 lines · 280 characters each · saved automatically</p>
+                </div>
+              </li>
+
+            </ul>
+          </div>
+        </section>
+
+        <!-- ============== STYLE SECTION ============== -->
+        <section class="row">
+          <div class="row-label">
+            <h2 class="big-header">style:</h2>
+            <p class="row-sub">customize your card</p>
+          </div>
+
+          <div class="row-body">
+
+            <!-- font picker -->
+            <div class="style-block">
+              <p class="block-label">font</p>
+              <ul class="font-opts">
+                <li><label class="opt"><input type="radio" name="font" value="hn" checked><span class="opt-label" style="font-family:'Helvetica Neue',Helvetica,Arial,sans-serif">Helvetica Neue</span></label></li>
+                <li><label class="opt"><input type="radio" name="font" value="inter"><span class="opt-label" style="font-family:'Inter',sans-serif">Inter</span></label></li>
+                <li><label class="opt"><input type="radio" name="font" value="iowan"><span class="opt-label" style="font-family:'Iowan Old Style','Palatino',serif">Iowan Old Style</span></label></li>
+                <li><label class="opt"><input type="radio" name="font" value="georgia"><span class="opt-label" style="font-family:Georgia,'Hoefler Text',serif">Georgia</span></label></li>
+                <li><label class="opt"><input type="radio" name="font" value="arial"><span class="opt-label" style="font-family:Arial,Helvetica,sans-serif">Arial</span></label></li>
+                <li><label class="opt"><input type="radio" name="font" value="arial-narrow"><span class="opt-label" style="font-family:'Arial Narrow',Arial,sans-serif">Arial Narrow</span></label></li>
+              </ul>
+            </div>
+
+            <!-- card background — wheel + named saved colors -->
+            <div class="style-block" data-palette="background">
+              <p class="block-label">card background</p>
+              <p class="block-hint">the canvas behind your calm content</p>
+              <div class="palette-row">
+                <label class="wheel" title="pick a color">
+                  <input type="color" value="#e8e4f0">
+                  <span class="wheel-label">pick</span>
+                </label>
+                <div class="naming" hidden>
+                  <span class="naming-swatch"></span>
+                  <input type="text" class="naming-input" placeholder="name this color" maxlength="24">
+                  <button type="button" class="naming-save">save</button>
+                  <button type="button" class="naming-cancel" aria-label="cancel">×</button>
+                </div>
+                <ul class="saved-colors"></ul>
+              </div>
+              <p class="palette-hint">click the wheel to pick a color, then name it.</p>
+            </div>
+
+            <!-- text color — same wheel pattern -->
+            <div class="style-block" data-palette="text">
+              <p class="block-label">text color</p>
+              <p class="block-hint">your quote and prompt text</p>
+              <div class="palette-row">
+                <label class="wheel" title="pick a color">
+                  <input type="color" value="#1a1a1a">
+                  <span class="wheel-label">pick</span>
+                </label>
+                <div class="naming" hidden>
+                  <span class="naming-swatch"></span>
+                  <input type="text" class="naming-input" placeholder="name this color" maxlength="24">
+                  <button type="button" class="naming-save">save</button>
+                  <button type="button" class="naming-cancel" aria-label="cancel">×</button>
+                </div>
+                <ul class="saved-colors"></ul>
+              </div>
+              <p class="palette-hint">click the wheel to pick a color, then name it.</p>
+            </div>
+
+          </div>
+        </section>
+
+        <footer class="options-foot">
+          <p class="foot-display">made for class. one quiet thing at a time.</p>
+        </footer>
+
+      </div>
+    </section>
+
+  </main>
+
+  <script src="preview.js"></script>
+</body>
+</html>

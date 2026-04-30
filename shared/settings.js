@@ -24,10 +24,39 @@
   function migrate(stored) {
     if (!stored || typeof stored !== 'object') return { ...DEFAULT_SETTINGS };
     let s = { ...stored };
+
+    // v0 / unknown → v1: deep-merge over defaults so unknown fields fall away.
     if (typeof s.version !== 'number' || s.version < 1) {
       s = deepMerge(DEFAULT_SETTINGS, s);
-      s.version = SETTINGS_VERSION;
+      s.version = 1;
     }
+
+    // v1 → v2: contentMode (string) became contentModes (array). Theme
+    // gained cardBackground + textColor; gradient + accent dropped.
+    if (s.version === 1) {
+      const next = deepMerge(DEFAULT_SETTINGS, s);
+      if (typeof s.contentMode === 'string') {
+        const legacyMap = { mindful: 'quote', quotes: 'quote', animals: 'image', surprise: 'quote' };
+        next.contentModes = [legacyMap[s.contentMode] || s.contentMode];
+      }
+      if (s.theme) {
+        next.theme = { ...DEFAULT_SETTINGS.theme };
+        if (typeof s.theme.font === 'string') {
+          // Old font ids → new ids that exist in FONTS.
+          const fontMap = {
+            'serif-elegant': 'georgia',
+            'serif-modern':  'georgia',
+            'sans-clean':    'helvetica',
+            'sans-warm':     'helvetica'
+          };
+          next.theme.font = fontMap[s.theme.font] || s.theme.font || DEFAULT_SETTINGS.theme.font;
+        }
+      }
+      delete next.remindersMode;
+      s = next;
+      s.version = 2;
+    }
+
     if (s.version > SETTINGS_VERSION) {
       const safe = { ...DEFAULT_SETTINGS };
       for (const key of Object.keys(DEFAULT_SETTINGS)) {
