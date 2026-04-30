@@ -6,7 +6,7 @@ A Chrome extension (Manifest V3) that detects ads on YouTube and across the gene
 
 The implementation plan is the source of truth. Read it before making changes:
 
-- **Plan:** `docs/plans/2026-04-29-001-feat-pause-chrome-extension-plan.md`
+- **Plan:** `docs/plans/2026-04-29-001-feat-interlude-chrome-extension-plan.md`
 
 The plan is broken into 6 implementation units. Work them in order — they're dependency-sequenced.
 
@@ -107,6 +107,14 @@ Pure-logic modules (settings, provider, time-slot, theme, anthropic prompt shape
 - If the popup theme "flashes" the default before yours appears, you're reading from `chrome.storage.sync` instead of `local` for the theme on popup boot. Theme is mirrored to local on every save for fast first-paint.
 - If `ad-showing` mutations don't fire, you re-attached after a YouTube SPA navigation — listen for `yt-navigate-finish` on `document` to re-resolve the player.
 - If the prompt-cache test passes but you don't see `cache_creation_input_tokens > 0` in real responses, the few-shot block is below the 1024-token cache minimum — expand it.
+- If you find a `.ytp-skip-ad-button` on the YouTube player but clicking it does nothing, it's almost certainly hidden (`display: none`) — YouTube keeps stale skip buttons in the DOM. Filter for visibility (`offsetParent !== null` AND non-zero `getBoundingClientRect()`) before treating a match as clickable.
+- Do NOT try to inject `<script>` tags inline on YouTube — its CSP blocks `unsafe-inline`. If you genuinely need main-world execution, use `chrome.scripting.executeScript({ world: 'MAIN', func })` from the background SW; it bypasses page CSP because it's a privileged extension API.
+
+### YouTube ad-skip is best-effort by design
+
+Synthetic events from content scripts have `isTrusted: false`. YouTube's player hardens against this — a synthetic `click()` on the skip button is silently ignored. `video.currentTime = video.duration` *does* take effect (the seek sticks), but YouTube's MSE-based ad pipeline doesn't always fire `ended` on a bare seek-to-end, so the ad doesn't transition out. Real industry ad-blockers (uBlock Origin, AdBlock Plus) ship updates weekly to keep up with YouTube's countermeasures.
+
+The deliberate design choice for Interlude: our Skip button on the card runs a best-effort skip (synthetic click + `currentTime = duration` + `playbackRate = 16`), then unmounts our overlay regardless. If the skip took, the user goes straight to the real video; if it didn't, the user sees the ad with YouTube's own skip button and clicks that themselves. The `suppressUntilAdEnds` flag in `content/youtube.js` prevents our overlay from flashing back over them in that case. Don't rebuild this into a "wait for ended event then teardown" loop — we tried; YouTube's MSE pipeline doesn't fire `ended` reliably.
 
 ## Do not
 

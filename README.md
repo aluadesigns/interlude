@@ -28,16 +28,18 @@ node --test tests/*.test.js
 
 No npm install. No dependencies. Pure-logic modules use Node's built-in `node:test`. DOM-coupled code is verified manually using the scenarios listed per implementation unit in the plan.
 
-## Status (Unit 1 — scaffolding)
+## Status
 
-Loadable extension skeleton with:
+**Units 1, 2, and 4 landed.** What works today:
 
-- Manifest V3 with the right permissions, host permissions, content-script declarations, and `web_accessible_resources` setup.
-- `globalThis.Interlude` namespace bootstrapped across popup, content scripts, and service worker (the SW uses `importScripts`).
-- `Interlude.settings` with `get` / `set` / `subscribe` / `migrate`, backed by `chrome.storage.sync` under the key `interludeSettings`. Versioned schema, idempotent migrations, deep-merged patches.
-- A render-card stub (`Interlude.render.create`) that builds a Shadow DOM card with skip-button affordance. The theme-application function is a no-op until Unit 6.
-- Popup with a working master toggle and content-mode picker (other sections render headers only — they get their controls in Unit 6).
-- Background service worker with a top-level `onMessage` listener that returns `true` correctly.
-- Tests covering settings round-trip, deep-merge, migration, and subscribe.
+- **Loadable MV3 extension** with manifest, service worker, popup, and two content scripts (YouTube + general-web stub).
+- **`Interlude.settings`** — `chrome.storage.sync`-backed settings with versioned schema, idempotent migrations, deep-merge patches, onChanged subscription.
+- **Content providers** — 30 voice-anchored curated quotes (Mary Oliver / Marcus Aurelius / Thich Nhat Hanh+), three breathing patterns (box / 4-7-8 / deep), `dog.ceo` cute-animal fetcher with bundled fallback, custom-reminders provider, minimal mode, and a dispatcher that honors `contentMode` × `remindersMode` with a 10-minute throttle gate.
+- **YouTube ad detection** — MutationObserver on `.html5-video-player`'s `ad-showing` class. Card mounts on ad start; audio mutes (with a `volumechange` enforcer that fights YouTube re-enabling it); breathing animation respects `prefers-reduced-motion`. Multi-ad-pod handling via `ended` event listener. SPA navigation handled via `yt-navigate-finish`. Master-toggle teardown.
+- **Skip mirroring** (best-effort) — our Skip button surfaces only when YouTube's own skip is visible; clicking it tries `clickElementHard` + `video.currentTime = duration` + `playbackRate = 16`, then unmounts. If the skip "took," the user goes straight to the real video; if YouTube's hardening rejected it, the user briefly sees the ad with YouTube's own skip button and clicks it themselves. The `suppressUntilAdEnds` flag prevents the overlay from flashing back over them.
+- **20 unit tests** passing (`node --test tests/*.test.js`) — settings, content providers, throttle, time slot boundaries, animals fallback, surprise distribution.
 
-Subsequent units (see the plan) add: content providers, Anthropic integration, YouTube ad detection + skip mirroring, general-web ad detection + replacement, and the full popup polish + theming.
+**Not yet built** (see the plan for details):
+- Unit 3: Anthropic API integration with prompt caching for time-of-day-aware "Mindful Moments"
+- Unit 5: General-web ad detection + replacement
+- Unit 6: Popup polish + full theming + custom-reminders editor + AI-status banner
